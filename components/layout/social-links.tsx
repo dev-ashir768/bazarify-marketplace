@@ -34,11 +34,11 @@ const links = [
 
 export function SocialLinks() {
   return (
-    <ul className="flex items-center gap-5">
+    <ul className="flex items-center gap-4">
       {links.map(({ label, href, Icon }) => (
         <li key={label}>
-          <a href={href} aria-label={label} className="text-white transition-opacity hover:opacity-70">
-            <Icon className="size-5" />
+          <a href={href} aria-label={label} className="text-white">
+            <Icon className="size-6" />
           </a>
         </li>
       ))}

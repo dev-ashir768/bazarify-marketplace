@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { routes } from "@/config/routes";
@@ -20,23 +21,23 @@ const legal = [
 ];
 
 const headingClass = "mb-5 text-lg font-semibold text-white lg:text-xl";
-const linkClass = "text-white/60 transition-colors hover:text-white";
+const linkClass = "text-[#87808F] transition-colors hover:text-white";
 
 export function SiteFooter() {
   const { contact, registration } = siteConfig;
 
   return (
     <footer className="mt-auto bg-footer text-sm lg:text-base">
-      <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.4fr_0.8fr] lg:py-20">
+      <div className="container grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.4fr_0.8fr] lg:py-20">
         <div className="space-y-6">
           <Logo variant="white" />
-          <p className="max-w-sm leading-relaxed text-white/60">{siteConfig.description}</p>
+          <p className="max-w-md leading-relaxed text-[#87808F]">{siteConfig.description}</p>
           <SocialLinks />
         </div>
 
         <div>
           <h2 className={headingClass}>Customer Care</h2>
-          <ul className="space-y-3">
+          <ul className="space-y-3 text-[#87808F]">
             {customerCare.map((link) => (
               <li key={link.label}>
                 <Link href={link.href} className={linkClass}>
@@ -49,7 +50,7 @@ export function SiteFooter() {
 
         <div>
           <h2 className={headingClass}>Contact Us</h2>
-          <ul className="space-y-3 text-white/60">
+          <ul className="space-y-3 text-[#87808F]">
             <li>
               <a href={`mailto:${contact.email}`} className={linkClass}>
                 {contact.email}
@@ -66,12 +67,19 @@ export function SiteFooter() {
 
         <div>
           <h2 className={headingClass}>Registered</h2>
-          <ul className="space-y-3 text-white/60">
+          <ul className="space-y-3 text-[#87808F]">
             <li>NTN: {registration.ntn}</li>
             <li>FBR: {registration.fbr}</li>
           </ul>
-          <div className="mt-5 grid size-15 place-items-center rounded-xl bg-white text-sm font-extrabold tracking-tight text-[#1b5fa8]">
-            FBR
+          <div className="mt-5 grid size-18 place-items-center rounded-lg bg-white p-1.5">
+            <Image
+              src="/images/brand/fbr-logo.png"
+              alt="FBR Pakistan"
+              width={745}
+              height={396}
+              sizes="96px"
+              className="h-auto w-full"
+            />
           </div>
         </div>
       </div>
