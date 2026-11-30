@@ -61,13 +61,13 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
         </fieldset>
       )}
 
-      <div className="flex items-center gap-3">
+      <div className="flex sm:flex-row flex-col items-center gap-3">
         <QuantityStepper value={quantity} onChange={setQuantity} size="lg" />
         <Button
           type="button"
           onClick={addToCart}
           disabled={!product.inStock}
-          className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base min-w-100 font-medium text-white"
+          className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base sm:min-w-100 min-w-full font-medium text-white"
         >
           <ShoppingCartIcon className="size-5" />
           Add to Cart

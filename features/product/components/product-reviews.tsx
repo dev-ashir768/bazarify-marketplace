@@ -20,7 +20,7 @@ export function ProductReviews({ reviews, breakdown }: ProductReviewsProps) {
 
   return (
     <section aria-labelledby="reviews-heading" className="space-y-5 2xl:space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex sm:flex-row flex-col sm:items-center justify-between gap-4">
         <div>
           <h2 id="reviews-heading" className="text-xl font-semibold text-ink 2xl:text-[28px] 2xl:leading-tight">
             Customer Reviews
@@ -61,7 +61,7 @@ export function ProductReviews({ reviews, breakdown }: ProductReviewsProps) {
       <ul className="space-y-4">
         {reviews.map((review) => (
           <li key={review.id} className={`${card} p-5`}>
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex sm:flex-row flex-col sm:items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-base font-semibold text-white">
                   {review.author.charAt(0)}

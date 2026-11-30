@@ -32,11 +32,11 @@ export function QuantityStepper({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 md:rounded-lg rounded-md bg-surface p-1",
+        "inline-flex items-center justify-center gap-1 md:rounded-lg rounded-md bg-surface p-1",
         {
-          sm: "h-9 gap-2.5 rounded-lg px-2.5 2xl:h-10.5 2xl:gap-3 2xl:rounded-[10px] 2xl:px-3",
-          md: "h-11 xl:h-12",
-          lg: "h-14.5 gap-2 px-2",
+          sm: "h-9 gap-2.5 rounded-lg px-2.5 2xl:h-10.5 2xl:gap-3 2xl:rounded-[10px] 2xl:px-3 sm:w-auto w-full",
+          md: "h-11 xl:h-12 sm:w-auto w-full",
+          lg: "h-14.5 gap-2 px-2 sm:w-auto w-full",
         }[size],
         className,
       )}
