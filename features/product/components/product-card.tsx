@@ -11,7 +11,6 @@ import { RatingStars } from "./rating-stars";
 
 type ProductCardProps = {
   product: Product;
-  /** Set for above-the-fold cards so the image loads eagerly. */
   priority?: boolean;
 };
 
@@ -20,7 +19,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
 
   return (
     <article className="group relative flex flex-col">
-      <div className="relative aspect-[315/298] overflow-hidden rounded-2xl bg-surface xl:rounded-[20px]">
+      <div className="relative aspect-315/298 overflow-hidden rounded-xl bg-surface">
         {image && (
           <Image
             src={image.url}
@@ -44,15 +43,15 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       </div>
 
       <div className="mt-3 flex flex-col gap-2 xl:mt-3.5 xl:gap-2.5">
-        <h3 className="line-clamp-1 text-sm text-ink-muted xl:text-base 2xl:text-xl">
+        <h3 className="line-clamp-1 text-ink-muted text-base">
           <Link href={routes.product(product.slug)} className="after:absolute after:inset-0">
             {product.name}
           </Link>
         </h3>
 
-        <div className="flex items-center justify-between gap-2 text-xs text-ink-muted 2xl:text-[17px]">
+        <div className="flex items-center justify-between gap-2 text-base text-ink-muted">
           <span className="flex items-center gap-1.5 xl:gap-2">
-            <RatingStars value={product.rating.average} className="text-sm 2xl:text-[23px]" />
+            <RatingStars value={product.rating.average} className="text-base" />
             <span className="font-bold text-ink">{product.rating.average}</span>
             <span className="hidden 2xl:inline">({product.rating.count})</span>
           </span>
