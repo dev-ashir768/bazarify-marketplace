@@ -41,17 +41,16 @@ export function CheckoutView() {
   });
 
   if (!hydrated) {
-    return <div aria-busy="true" className="h-[600px] animate-pulse rounded-3xl bg-surface" />;
+    return <div aria-busy="true" className="h-150 animate-pulse rounded-3xl bg-surface" />;
   }
 
-  // Keep the empty state off while the success redirect is in flight.
   if (items.length === 0 && !placeOrder.isSuccess) {
     return (
       <div className="grid place-items-center gap-4 rounded-3xl bg-surface px-6 py-20 text-center">
         <ShoppingCartIcon className="size-12 text-brand" strokeWidth={1.5} />
         <h1 className="text-2xl font-semibold">Your cart is empty</h1>
         <p className="text-ink-muted">Browse the marketplace and add something you love.</p>
-        <Link href={routes.home} className="inline-flex h-11 items-center rounded-xl bg-brand px-6 text-sm font-medium text-white">
+        <Link href={routes.home} className="inline-flex h-11 items-center md:rounded-lg rounded-md bg-brand px-6 text-sm font-medium text-white">
           Continue Shopping
         </Link>
       </div>

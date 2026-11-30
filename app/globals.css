@@ -59,8 +59,8 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --max-width-11xl: 1792px;
-  --max-width-8xl: 1408px;
+  --max-width-8xl: 1460px;
+  --max-width-9xl: 1588px;
 }
 
 :root {
@@ -165,5 +165,5 @@
 }
 
 @utility container {
-  @apply mx-auto w-full max-w-11xl px-4 sm:px-6 sm:max-w-8xl;
+  @apply mx-auto px-4 md:px-6;
 }

@@ -43,7 +43,7 @@ export function WishlistView({ products }: { products: ProductWithStore[] }) {
           </p>
         </div>
         {available.length > 0 && (
-          <Button onClick={addAllToCart} className="h-11 gap-2 rounded-xl px-5 text-sm xl:h-[52px] xl:px-6 xl:text-base">
+          <Button onClick={addAllToCart} className="h-11 gap-2 rounded-xl px-5 text-sm xl:h-13 xl:px-6 xl:text-base">
             <ShoppingCartIcon className="size-5" />
             Add all available to cart
           </Button>
@@ -59,7 +59,7 @@ export function WishlistView({ products }: { products: ProductWithStore[] }) {
           <HeartIcon className="size-12 text-brand" strokeWidth={1.5} />
           <p className="text-lg font-semibold">No saved items yet</p>
           <p className="text-ink-muted">Tap the heart on any product to save it here.</p>
-          <Link href={routes.home} className="inline-flex h-11 items-center rounded-xl bg-brand px-6 text-sm font-medium text-white">
+          <Link href={routes.home} className="inline-flex h-11 items-center md:rounded-lg rounded-md bg-brand px-6 text-sm font-medium text-white">
             Browse Marketplace
           </Link>
         </div>

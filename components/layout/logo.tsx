@@ -16,10 +16,9 @@ export function Logo({ variant = "default", className }: LogoProps) {
       <Image
         src={variant === "white" ? "/images/brand/logo-white.svg" : "/images/brand/logo.svg"}
         alt={siteConfig.name}
-        width={181}
+        width={170}
         height={42}
         priority={variant === "default"}
-        className="h-8 w-auto lg:h-[42px]"
       />
     </Link>
   );

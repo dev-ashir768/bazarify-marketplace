@@ -19,11 +19,6 @@ function CountBadge({ count }: { count: number }) {
   );
 }
 
-/**
- * `usePathname()` is request-specific on dynamic routes, so it lives inside Suspense.
- * The fallback renders the same links without the active state, keeping the shared
- * layout instant to navigate (Next 16 instant-navigation validation).
- */
 export function HeaderActions() {
   return (
     <Suspense fallback={<HeaderLinks pathname={null} />}>
@@ -46,7 +41,7 @@ function HeaderLinks({ pathname }: { pathname: string | null }) {
   ];
 
   return (
-    <nav aria-label="Account" className="flex items-center gap-1 lg:gap-2">
+    <nav aria-label="Account" className="flex items-center gap-0.5">
       {links.map(({ href, label, Icon, count }) => {
         const active = pathname === href;
         return (
@@ -55,12 +50,12 @@ function HeaderLinks({ pathname }: { pathname: string | null }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex h-11 items-center gap-4 whitespace-nowrap rounded-full px-3 text-sm text-ink transition-colors hover:bg-surface lg:h-16.25 lg:px-7 lg:text-lg",
+              "relative flex h-14.5 items-center gap-1.5 whitespace-nowrap rounded-full text-ink transition-colors hover:bg-surface px-6 text-base",
               active && "bg-surface text-brand",
             )}
           >
             <span className="relative">
-              <Icon className="size-5 lg:size-6" strokeWidth={1.75} />
+              <Icon className="size-5" strokeWidth={1.75} />
               <CountBadge count={count} />
             </span>
             <span className="hidden sm:inline">{label}</span>
