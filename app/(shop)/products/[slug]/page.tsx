@@ -45,9 +45,9 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[slug]">, "p
   ]);
 
   return (
-    <div className="container py-6 2xl:pt-17.25 2xl:pb-0">
+    <div className="container py-10">
       <Breadcrumbs items={[{ label: "Marketplace", href: routes.home }, { label: product.name }]} />
-      <div className="mt-6 grid items-start gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-[806fr_826fr] xl:gap-x-12 2xl:mt-10 2xl:max-w-[1700px] 2xl:gap-x-17 2xl:gap-y-19.75">
+      <div className="mt-6 grid items-start gap-x-10 lg:gap-x-16 gap-y-10 md:grid-cols-2 lg:grid-cols-[806fr_826fr]">
         <div className="md:col-start-1 md:row-start-1">
           <ProductGallery images={product.images} />
         </div>

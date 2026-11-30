@@ -1,3 +1,4 @@
+import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 
 type Crumb = { label: string; href?: string };
@@ -19,7 +20,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   {item.label}
                 </span>
               )}
-              {!last && <span aria-hidden>›</span>}
+              {!last && <span aria-hidden>
+                <ChevronRightIcon
+                  className="size-4"
+                />
+                </span>}
             </li>
           );
         })}

@@ -9,27 +9,26 @@ type ProductInfoProps = {
   product: ProductWithStore;
 };
 
-/** Figma: 22px semibold headings, 18px/30px muted body copy. */
 function InfoBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-2 2xl:space-y-[10px]">
+    <section className="space-y-2 2xl:space-y-2.5">
       <h2 className="text-base font-semibold text-ink 2xl:text-[22px]">{title}</h2>
-      <div className="text-sm leading-relaxed text-ink-muted 2xl:text-lg 2xl:leading-[30px]">{children}</div>
+      <div className="text-sm leading-relaxed text-ink-muted 2xl:text-lg 2xl:leading-7.5">{children}</div>
     </section>
   );
 }
 
 export function ProductInfo({ product }: ProductInfoProps) {
   return (
-    <div className="space-y-6 2xl:space-y-[26px]">
+    <div className="space-y-6 2xl:space-y-6.5">
       <header>
-        <h1 className="text-2xl font-semibold text-ink 2xl:text-[32px] 2xl:leading-10">{product.name}</h1>
-        <p className="mt-3 flex items-center gap-2 text-sm text-ink-muted 2xl:mt-[17px] 2xl:text-base">
-          <RatingStars value={product.rating.average} className="text-lg 2xl:text-[22px]" />
+        <h1 className="text-2xl font-semibold text-ink">{product.name}</h1>
+        <p className="mt-3 flex items-center gap-2 text-sm text-ink-muted">
+          <RatingStars value={product.rating.average} className="text-lg" />
           <span className="font-bold text-ink">{product.rating.average}</span>
           <span>({product.rating.count})</span>
         </p>
-        <p className="mt-2 text-xs text-ink-muted 2xl:mt-[14px] 2xl:text-base">
+        <p className="mt-3 text-sm text-ink-muted">
           Sold by: <span className="font-semibold text-ink">{product.store.name}</span>
         </p>
       </header>
@@ -40,13 +39,12 @@ export function ProductInfo({ product }: ProductInfoProps) {
             price={product.price}
             compareAtPrice={product.compareAtPrice}
             size="lg"
-            className="2xl:[&>span:first-child]:text-[44px] 2xl:[&>span:last-child]:text-[22px]"
           />
           <DiscountBadge price={product.price} compareAtPrice={product.compareAtPrice} />
         </div>
         <div className="mt-3 flex flex-wrap gap-2.5 2xl:mt-4">
           <SavingsPill price={product.price} compareAtPrice={product.compareAtPrice} />
-          <span className="inline-flex h-7 items-center rounded-full bg-surface px-3.5 text-xs font-semibold text-ink 2xl:h-8 2xl:text-base">
+          <span className="inline-flex h-7 items-center rounded-full bg-surface px-3 font-semibold text-ink text-base">
             🔥 Total Sold {product.soldCount}
           </span>
         </div>
@@ -60,7 +58,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
 
       {product.features.length > 0 && (
         <InfoBlock title="Product Features:">
-          <ul className="space-y-1.5 2xl:space-y-[10px]">
+          <ul className="space-y-1.5 2xl:space-y-2.5">
             {product.features.map((feature) => (
               <li key={feature.text} className="flex gap-2.5">
                 <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-ink 2xl:size-2" />

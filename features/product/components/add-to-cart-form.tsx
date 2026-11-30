@@ -38,10 +38,10 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
   };
 
   return (
-    <div className="space-y-5 2xl:space-y-7.5">
+    <div className="space-y-5">
       {product.sizes && product.sizes.length > 0 && (
         <fieldset>
-          <legend className="mb-3 text-xs text-ink-muted uppercase 2xl:mb-3.25 2xl:text-sm">Size:</legend>
+          <legend className="mb-3 text-sm text-ink-muted uppercase">Size:</legend>
           <div className="flex flex-wrap gap-2.5">
             {product.sizes.map((option) => (
               <button
@@ -50,7 +50,7 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
                 aria-pressed={size === option}
                 onClick={() => setSize(option)}
                 className={cn(
-                  "h-10 rounded-full border border-transparent bg-surface px-4 text-xs text-ink uppercase transition-colors hover:border-brand/40 2xl:h-13.25 2xl:min-w-38.5 2xl:px-5 2xl:text-base",
+                  "h-12.5 rounded-full border border-transparent bg-surface px-4 text-base text-ink uppercase transition-colors hover:border-brand/40",
                   size === option && "border-brand text-brand",
                 )}
               >
@@ -61,22 +61,22 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
         </fieldset>
       )}
 
-      <div className="flex items-center gap-3 2xl:gap-3.75">
+      <div className="flex items-center gap-3">
         <QuantityStepper value={quantity} onChange={setQuantity} size="lg" />
         <Button
           type="button"
           onClick={addToCart}
           disabled={!product.inStock}
-          className="h-12 flex-1 gap-2.5 rounded-xl text-sm sm:max-w-114.25 2xl:h-16.5 2xl:rounded-[14px] 2xl:text-lg"
+          className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base min-w-100 font-medium text-white"
         >
           <ShoppingCartIcon className="size-5" />
           Add to Cart
         </Button>
       </div>
 
-      <p className="text-sm text-ink-muted 2xl:text-lg">
+      <p className="text-lg text-ink-muted">
         Availability:{" "}
-        <span className={cn("font-semibold", product.inStock ? "text-ink" : "text-sale")}>
+        <span className={cn("font-semibold text-base", product.inStock ? "text-ink" : "text-sale")}>
           {product.inStock ? "In stock" : "Out of stock"}
         </span>
       </p>

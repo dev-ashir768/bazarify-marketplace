@@ -22,21 +22,21 @@ export function QuantityStepper({
   className,
 }: QuantityStepperProps) {
   const btn = cn(
-    "grid place-items-center rounded-lg transition-colors hover:bg-white disabled:opacity-40",
+    "grid place-items-center rounded-lg transition-colors hover:bg-white disabled:cursor-not-allowed",
     {
       sm: "size-6 hover:bg-transparent hover:text-brand",
       md: "size-9",
-      lg: "size-9 2xl:size-[43px] rounded-full",
+      lg: "size-11 rounded-full",
     }[size],
   );
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-xl bg-surface p-1",
+        "inline-flex items-center gap-1 md:rounded-lg rounded-md bg-surface p-1",
         {
           sm: "h-9 gap-2.5 rounded-lg px-2.5 2xl:h-10.5 2xl:gap-3 2xl:rounded-[10px] 2xl:px-3",
           md: "h-11 xl:h-12",
-          lg: "h-12 gap-2 px-2 2xl:h-16.5 2xl:px-3",
+          lg: "h-14.5 gap-2 px-2",
         }[size],
         className,
       )}
