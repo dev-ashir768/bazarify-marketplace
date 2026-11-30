@@ -82,7 +82,7 @@ function ResultsSkeleton() {
       <div className="h-9 w-72 rounded bg-surface" />
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {Array.from({ length: 10 }, (_, index) => (
-          <div key={index} className="aspect-[3/4] rounded-2xl bg-surface" />
+          <div key={index} className="aspect-3/4 rounded-2xl bg-surface" />
         ))}
       </div>
     </div>

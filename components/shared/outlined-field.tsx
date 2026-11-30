@@ -56,7 +56,7 @@ export function FieldShell({ label, name, error, filled, className, children }: 
           htmlFor={name}
           className={cn(
             "pointer-events-none absolute top-[calc(50%+4px)] left-4 -translate-y-1/2 text-sm leading-none whitespace-nowrap text-ink-muted transition-all duration-150",
-            "group-focus-within:text-brand group-has-[[aria-invalid=true]]:text-sale",
+            "group-focus-within:text-brand group-has-aria-invalid:text-sale",
             floatedLabel,
           )}
         >

@@ -34,7 +34,7 @@ export function QuantityStepper({
       className={cn(
         "inline-flex items-center gap-1 rounded-xl bg-surface p-1",
         {
-          sm: "h-9 gap-2.5 rounded-lg px-2.5 2xl:h-[42px] 2xl:gap-3 2xl:rounded-[10px] 2xl:px-3",
+          sm: "h-9 gap-2.5 rounded-lg px-2.5 2xl:h-10.5 2xl:gap-3 2xl:rounded-[10px] 2xl:px-3",
           md: "h-11 xl:h-12",
           lg: "h-12 gap-2 px-2 2xl:h-16.5 2xl:px-3",
         }[size],
