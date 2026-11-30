@@ -19,6 +19,5 @@ export const siteConfig = {
     whatsapp: "#",
   },
   copyrightYear: 2026,
-  /** Estimated sales tax applied at checkout (Figma: "Tax (Estimated 5%)"). */
   taxRate: 0.05,
 } as const;
