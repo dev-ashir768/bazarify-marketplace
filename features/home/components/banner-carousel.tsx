@@ -48,7 +48,7 @@ export function BannerCarousel({
       plugins={slides.length > 1 ? plugins : []}
       aria-label={label}
       className={cn(
-        "overflow-hidden rounded-3xl bg-surface xl:rounded-[28px] **:data-[slot=carousel-content]:h-full",
+        "overflow-hidden md:rounded-2xl rounded-xl bg-surface **:data-[slot=carousel-content]:h-full",
         className,
       )}
     >

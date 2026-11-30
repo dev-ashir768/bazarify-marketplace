@@ -21,7 +21,7 @@ type MarketplaceSectionProps = {
 };
 
 const pillClass =
-  "flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-xs text-ink transition-colors hover:bg-surface/70 xl:h-12 xl:px-6 xl:text-base";
+  "flex h-12.5 items-center gap-2 rounded-full bg-surface text-ink transition-colors hover:bg-surface/70 px-6 text-base";
 
 export function MarketplaceSection({ products, stores, categories, pageSize = 15 }: MarketplaceSectionProps) {
   const [mode, setMode] = useState<BrowseMode>("product");
@@ -48,8 +48,11 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
       ? categories.find((c) => c.id === categoryId)?.name
       : stores.find((s) => s.id === storeId)?.name;
 
+  const categoryCount = String(categories.length).padStart(2, "0");
+  const storeCount = String(stores.length).padStart(2, "0");
+
   const browseLabel =
-    selectedName ?? (mode === "product" ? `Browse all ${categories.length} Categories` : `Browse all ${stores.length} Stores`);
+    selectedName ?? (mode === "product" ? `Browse all ${categoryCount} Categories` : `Browse all ${storeCount} Stores`);
 
   const priceActive = price.sort !== "relevance" || price.min !== undefined || price.max !== undefined;
 
@@ -61,7 +64,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
         </h2>
 
         <div className="flex flex-wrap items-center gap-2 xl:gap-3">
-          <div role="tablist" aria-label="Browse by" className="flex rounded-full bg-surface p-1">
+          <div role="tablist" aria-label="Browse by" className="flex h-12.5 rounded-full bg-surface p-1">
             {(["product", "store"] as const).map((value) => (
               <button
                 key={value}
@@ -73,8 +76,8 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
                   setVisible(pageSize);
                 }}
                 className={cn(
-                  "h-8 rounded-full px-3 text-xs text-ink transition-colors xl:h-10 xl:px-5 xl:text-base",
-                  mode === value && "bg-white text-brand shadow-sm",
+                  "rounded-full text-ink transition-colors h-10 px-5 text-base",
+                  mode === value && "bg-white text-brand",
                 )}
               >
                 {value === "product" ? "Product Wise" : "Store Wise"}
@@ -84,7 +87,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
 
           <button type="button" className={cn(pillClass, "text-brand")} onClick={() => setDialog("picker")}>
             {browseLabel}
-            <ChevronDownIcon className="size-4" />
+            <ChevronDownIcon className="md:size-5.5 size-4" />
           </button>
 
           <button
@@ -93,7 +96,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
             onClick={() => setDialog("price")}
           >
             Price
-            <ChevronDownIcon className="size-4" />
+            <ChevronDownIcon className="md:size-5.5 size-4" />
           </button>
         </div>
       </div>
@@ -104,24 +107,24 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
         emptyMessage="No products match these filters."
       />
 
-      {visible < results.length && (
-        <div className="flex justify-center pt-4">
+      {/* {visible < results.length && ( */}
+        <div className="w-full flex justify-center pt-4 max-w-80 mx-auto">
           <button
             type="button"
             onClick={() => setVisible((v) => v + pageSize)}
-            className="h-12 rounded-2xl bg-surface px-16 text-sm text-ink transition-colors hover:bg-surface/70 xl:h-[60px] xl:px-24 xl:text-lg"
+            className="inline-flex h-14.5 w-full items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base font-medium text-white"
           >
             View More
           </button>
         </div>
-      )}
+      {/* // )} */}
 
       {mode === "product" ? (
         <PickerDialog
           open={dialog === "picker"}
           onOpenChange={(open) => setDialog(open ? "picker" : null)}
           title="Select Category"
-          description={`We have almost ${categories.length}+ categories`}
+          description={`We have almost ${categoryCount}+ categories`}
           searchPlaceholder="Search categories..."
           allLabel="All Categories"
           options={categories}
@@ -136,7 +139,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
           open={dialog === "picker"}
           onOpenChange={(open) => setDialog(open ? "picker" : null)}
           title="Select store"
-          description={`We have almost ${stores.length}+ store`}
+          description={`We have almost ${storeCount}+ store`}
           searchPlaceholder="Search stores..."
           allLabel="All Stores"
           options={stores}

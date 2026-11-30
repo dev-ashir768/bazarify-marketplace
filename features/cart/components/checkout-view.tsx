@@ -50,7 +50,7 @@ export function CheckoutView() {
         <ShoppingCartIcon className="size-12 text-brand" strokeWidth={1.5} />
         <h1 className="text-2xl font-semibold">Your cart is empty</h1>
         <p className="text-ink-muted">Browse the marketplace and add something you love.</p>
-        <Link href={routes.home} className="inline-flex h-11 items-center md:rounded-lg rounded-md bg-brand px-6 text-sm font-medium text-white">
+        <Link href={routes.home} className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base min-w-80 font-medium text-white">
           Continue Shopping
         </Link>
       </div>

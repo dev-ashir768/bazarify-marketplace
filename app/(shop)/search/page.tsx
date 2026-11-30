@@ -68,7 +68,7 @@ function EmptyState({ title, text, as: Heading = "h1" }: { title: string; text: 
       <p className="max-w-lg text-sm text-ink-muted xl:text-base">{text}</p>
       <Link
         href={routes.home}
-        className="mt-2 inline-flex h-11 items-center md:rounded-lg rounded-md bg-brand px-6 text-sm font-medium text-white transition-colors hover:bg-brand/90"
+        className="mt-2 inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base min-w-80 font-medium text-white transition-colors hover:bg-brand/90"
       >
         Browse Marketplace
       </Link>
