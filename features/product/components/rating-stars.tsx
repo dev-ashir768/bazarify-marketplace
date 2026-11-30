@@ -5,7 +5,6 @@ type RatingStarsProps = {
   className?: string;
 };
 
-/** Five text stars, filled up to the rounded-down rating (Figma uses ★ glyphs). */
 export function RatingStars({ value, className }: RatingStarsProps) {
   const filled = Math.floor(value);
   return (

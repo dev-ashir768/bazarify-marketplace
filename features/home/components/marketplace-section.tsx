@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 import type { Category, ProductWithStore, Store } from "@/types/catalog";
 
 import { PickerDialog } from "./picker-dialog";
-import { defaultPriceFilter, PriceFilterDialog, type PriceFilter } from "./price-filter-dialog";
+import { PriceFilterPopover, type PriceRange } from "./price-filter-popover";
 
 type BrowseMode = "product" | "store";
-type OpenDialog = "picker" | "price" | null;
+type OpenDialog = "picker" | null;
 
 type MarketplaceSectionProps = {
   products: ProductWithStore[];
@@ -27,21 +27,24 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
   const [mode, setMode] = useState<BrowseMode>("product");
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [storeId, setStoreId] = useState<string | null>(null);
-  const [price, setPrice] = useState<PriceFilter>(defaultPriceFilter);
+  const [price, setPrice] = useState<PriceRange>({});
   const [dialog, setDialog] = useState<OpenDialog>(null);
   const [visible, setVisible] = useState(pageSize);
 
   const results = useMemo(() => {
-    const list = products.filter(
+    return products.filter(
       (p) =>
         (mode === "product" ? !categoryId || p.categoryId === categoryId : !storeId || p.storeId === storeId) &&
         (price.min === undefined || p.price >= price.min) &&
         (price.max === undefined || p.price <= price.max),
     );
-    if (price.sort === "price-asc") list.sort((a, b) => a.price - b.price);
-    if (price.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-    return list;
   }, [products, mode, categoryId, storeId, price]);
+
+  // Slider runs from 0 to the most expensive product, rounded up to the next 1,000.
+  const priceBounds = useMemo(
+    () => ({ min: 0, max: Math.ceil(Math.max(1000, ...products.map((p) => p.price)) / 1000) * 1000 }),
+    [products],
+  );
 
   const selectedName =
     mode === "product"
@@ -53,8 +56,6 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
 
   const browseLabel =
     selectedName ?? (mode === "product" ? `Browse all ${categoryCount} Categories` : `Browse all ${storeCount} Stores`);
-
-  const priceActive = price.sort !== "relevance" || price.min !== undefined || price.max !== undefined;
 
   return (
     <section aria-labelledby="marketplace-heading" className="space-y-6 xl:space-y-9">
@@ -90,14 +91,15 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
             <ChevronDownIcon className="md:size-5.5 size-4" />
           </button>
 
-          <button
-            type="button"
-            className={cn(pillClass, priceActive && "text-brand")}
-            onClick={() => setDialog("price")}
-          >
-            Price
-            <ChevronDownIcon className="md:size-5.5 size-4" />
-          </button>
+          <PriceFilterPopover
+            bounds={priceBounds}
+            value={price}
+            triggerClassName={pillClass}
+            onApply={(value) => {
+              setPrice(value);
+              setVisible(pageSize);
+            }}
+          />
         </div>
       </div>
 
@@ -151,15 +153,6 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
         />
       )}
 
-      <PriceFilterDialog
-        open={dialog === "price"}
-        onOpenChange={(open) => setDialog(open ? "price" : null)}
-        value={price}
-        onApply={(value) => {
-          setPrice(value);
-          setVisible(pageSize);
-        }}
-      />
     </section>
   );
 }
