@@ -10,11 +10,17 @@ import type { ProductImage } from "@/types/catalog";
 
 type ProductGalleryProps = {
   images: ProductImage[];
+  /**
+   * "side": thumbnail column beside the image from `sm` up (product page, Figma).
+   * "bottom": always a thumbnail row under the image (narrow places like quick view).
+   */
+  thumbnails?: "side" | "bottom";
 };
 
 const photoClass = "object-contain mix-blend-multiply";
 
-export function ProductGallery({ images: allImages }: ProductGalleryProps) {
+export function ProductGallery({ images: allImages, thumbnails = "side" }: ProductGalleryProps) {
+  const side = thumbnails === "side";
   const [api, setApi] = useState<CarouselApi>();
   const [active, setActive] = useState(0);
   const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
@@ -60,22 +66,24 @@ export function ProductGallery({ images: allImages }: ProductGalleryProps) {
     "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-[0_2px_10px_rgba(10,6,18,0.15)] backdrop-blur-sm transition-[transform,background-color,color] hover:scale-105 hover:bg-white hover:text-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none active:scale-95 2xl:size-11.5";
 
   return (
-    <div className={cn("relative flex flex-col-reverse gap-3", count > 1 && "sm:pl-[calc(19.5%+20px)] 2xl:pl-38.75")}>
-    
+    <div className={cn("relative flex flex-col-reverse gap-3", side && count > 1 && "sm:pl-[calc(19.5%+20px)] 2xl:pl-38.75")}>
       {count > 1 && (
         <ul
           ref={listRef}
           aria-label="Product image thumbnails"
           className={cn(
             "flex snap-x gap-3 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden",
-            "sm:absolute sm:inset-y-0 sm:left-0 sm:w-[19.5%] sm:snap-y sm:flex-col sm:gap-4 sm:overflow-x-hidden sm:overflow-y-auto",
-            "2xl:w-30.25 2xl:gap-8",
+            side &&
+              "sm:absolute sm:inset-y-0 sm:left-0 sm:w-[19.5%] sm:snap-y sm:flex-col sm:gap-4 sm:overflow-x-hidden sm:overflow-y-auto 2xl:w-30.25 2xl:gap-8",
           )}
         >
           {images.map((image, index) => (
             <li
               key={image.url + index}
-              className="w-[calc((100%-36px)/4)] shrink-0 snap-start sm:h-[calc((100%-48px)/4)] sm:w-full 2xl:h-[calc((100%-96px)/4)]"
+              className={cn(
+                "w-[calc((100%-36px)/4)] shrink-0 snap-start",
+                side && "sm:h-[calc((100%-48px)/4)] sm:w-full 2xl:h-[calc((100%-96px)/4)]",
+              )}
             >
               <button
                 type="button"
@@ -83,7 +91,8 @@ export function ProductGallery({ images: allImages }: ProductGalleryProps) {
                 aria-current={index === active}
                 onClick={() => api?.scrollTo(index)}
                 className={cn(
-                  "relative block aspect-121/119 w-full overflow-hidden rounded-xl bg-surface outline-2 -outline-offset-2 outline-transparent transition sm:aspect-auto sm:h-full",
+                  "relative block aspect-121/119 w-full overflow-hidden rounded-xl bg-surface outline-2 -outline-offset-2 outline-transparent transition",
+                  side && "sm:aspect-auto sm:h-full",
                   index === active ? "outline-brand" : "opacity-70 hover:opacity-100",
                 )}
               >

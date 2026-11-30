@@ -3,8 +3,9 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import { browserStorage } from "@/lib/browser-storage";
+
 type WishlistState = {
-  /** Product ids only; product data comes from the catalog. */
   ids: string[];
   toggle: (productId: string) => void;
   remove: (productId: string) => void;
@@ -25,7 +26,7 @@ export const useWishlistStore = create<WishlistState>()(
     {
       name: "bazarify:wishlist",
       version: 1,
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(browserStorage),
       partialize: (state) => ({ ids: state.ids }),
       skipHydration: true,
     },

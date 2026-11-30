@@ -8,7 +8,7 @@ const items: { title: string; text: string; Icon: LucideIcon }[] = [
 
 export function TrustBadges() {
   return (
-    <ul className="grid grid-cols-3 gap-2 sm:gap-4 xl:gap-6">
+    <ul className="grid grid-cols-3 gap-4 xl:gap-6">
       {items.map(({ title, text, Icon }) => (
         <li
           key={title}

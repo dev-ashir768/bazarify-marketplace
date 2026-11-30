@@ -13,9 +13,11 @@ import type { ProductWithStore } from "@/types/catalog";
 
 type AddToCartFormProps = {
   product: ProductWithStore;
+  /** Called after adding instead of going to the cart page (e.g. quick view closes itself). */
+  onAdded?: () => void;
 };
 
-export function AddToCartForm({ product }: AddToCartFormProps) {
+export function AddToCartForm({ product, onAdded }: AddToCartFormProps) {
   const router = useRouter();
   const [size, setSize] = useState(product.sizes?.[0]);
   const [quantity, setQuantity] = useState(1);
@@ -34,7 +36,8 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
       },
       quantity,
     );
-    router.push(routes.cart);
+    if (onAdded) onAdded();
+    else router.push(routes.cart);
   };
 
   return (
@@ -67,7 +70,7 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
           type="button"
           onClick={addToCart}
           disabled={!product.inStock}
-          className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base sm:min-w-100 min-w-full font-medium text-white"
+          className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand w-full px-6 text-base font-medium text-white sm:w-auto sm:flex-1 sm:max-w-100"
         >
           <ShoppingCartIcon className="size-5" />
           Add to Cart

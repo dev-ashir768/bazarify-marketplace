@@ -1,9 +1,9 @@
-import type { Product } from "@/types/catalog";
+import type { ProductWithStore } from "@/types/catalog";
 
 import { ProductCard } from "./product-card";
 
 type ProductGridProps = {
-  products: Product[];
+  products: ProductWithStore[];
   /** Number of leading cards to load eagerly. */
   priorityCount?: number;
   emptyMessage?: string;
@@ -19,7 +19,7 @@ export function ProductGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-11">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-8 xl:gap-y-10">
       {products.map((product, index) => (
         <ProductCard key={product.id} product={product} priority={index < priorityCount} />
       ))}

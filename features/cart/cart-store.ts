@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { siteConfig } from "@/config/site";
+import { browserStorage } from "@/lib/browser-storage";
 import type { CartItem, OrderTotals } from "@/types/order";
 
 export const cartKey = (productId: string, size?: string) =>
@@ -17,11 +18,6 @@ type CartState = {
   clear: () => void;
 };
 
-/**
- * Cart lives in localStorage until users can log in; then swap `persist`
- * for server sync. `skipHydration` keeps SSR and the first client render
- * identical — `StoreHydration` rehydrates after mount.
- */
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
@@ -46,7 +42,7 @@ export const useCartStore = create<CartState>()(
     {
       name: "bazarify:cart",
       version: 1,
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(browserStorage),
       partialize: (state) => ({ items: state.items }),
       skipHydration: true,
     },
