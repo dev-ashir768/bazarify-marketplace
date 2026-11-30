@@ -73,7 +73,7 @@ export function OrderPanel({ items, totals, submitting }: OrderPanelProps) {
                       onClick={() => remove(item.key)}
                       className="grid size-8 place-items-center rounded-lg text-sale hover:bg-sale-soft"
                     >
-                      <Trash2Icon className="size-[18px]" />
+                      <Trash2Icon className="size-4.5" />
                     </button>
                   </div>
                 </div>
