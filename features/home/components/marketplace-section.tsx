@@ -107,17 +107,17 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
         emptyMessage="No products match these filters."
       />
 
-      {/* {visible < results.length && ( */}
+      {visible < results.length && (
         <div className="w-full flex justify-center pt-4 max-w-80 mx-auto">
           <button
             type="button"
             onClick={() => setVisible((v) => v + pageSize)}
-            className="inline-flex h-14.5 w-full items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base font-medium text-white"
+            className="inline-flex h-14.5 w-full items-center justify-center md:rounded-lg rounded-md bg-surface hover:bg-surface/70 px-6 text-base font-medium text-ink"
           >
             View More
           </button>
         </div>
-      {/* // )} */}
+      )}
 
       {mode === "product" ? (
         <PickerDialog

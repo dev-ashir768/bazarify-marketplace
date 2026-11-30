@@ -30,7 +30,7 @@ export function SearchBar({
       <button
         type="submit"
         aria-label="Search"
-        className="absolute top-1/2 right-1.5 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-brand/90 lg:right-2 lg:size-11"
+        className="absolute top-1/2 grid -translate-y-1/2 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-brand/90 right-2 size-11"
       >
         <SearchIcon className="size-4 lg:size-8" strokeWidth={1.5} />
       </button>
