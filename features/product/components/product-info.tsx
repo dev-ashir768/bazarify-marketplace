@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/shared/read-more";
 import type { ProductWithStore } from "@/types/catalog";
 
 import { AddToCartForm } from "./add-to-cart-form";
@@ -53,7 +54,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
       <AddToCartForm product={product} />
 
       <InfoBlock title="Description:">
-        <p>{product.description}</p>
+        <ReadMore text={product.description} lines={3} />
       </InfoBlock>
 
       {product.features.length > 0 && (
@@ -80,7 +81,7 @@ export function ProductInfo({ product }: ProductInfoProps) {
 
       {product.disclaimer && (
         <InfoBlock title="Disclaimer:">
-          <p>{product.disclaimer}</p>
+          <ReadMore text={product.disclaimer} lines={3} />
         </InfoBlock>
       )}
     </div>

@@ -50,7 +50,7 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
                 aria-pressed={size === option}
                 onClick={() => setSize(option)}
                 className={cn(
-                  "h-12.5 rounded-full border border-transparent bg-surface px-4 text-base text-ink uppercase transition-colors hover:border-brand/40",
+                  "inline-flex h-12.5 min-w-12.5 items-center justify-center rounded-full border border-transparent bg-surface px-4 text-base whitespace-nowrap text-ink uppercase transition-colors hover:border-brand/40",
                   size === option && "border-brand text-brand",
                 )}
               >

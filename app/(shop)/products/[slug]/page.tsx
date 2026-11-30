@@ -48,19 +48,19 @@ async function ProductContent({ params }: Pick<PageProps<"/products/[slug]">, "p
     <div className="container py-10">
       <Breadcrumbs items={[{ label: "Marketplace", href: routes.home }, { label: product.name }]} />
       <div className="mt-6 grid items-start gap-x-10 lg:gap-x-16 gap-y-10 md:grid-cols-2 lg:grid-cols-[806fr_826fr]">
-        <div className="md:col-start-1 md:row-start-1">
+        <div className="min-w-0 md:col-start-1 md:row-start-1">
           <ProductGallery images={product.images} />
         </div>
-        <div className="md:col-start-2 md:row-start-1 lg:row-span-2">
+        <div className="min-w-0 md:col-start-2 md:row-start-1 lg:row-span-2">
           <ProductInfo product={product} />
         </div>
-        <div className="md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-1">
+        <div className="min-w-0 md:col-span-2 md:row-start-2 lg:col-span-1 lg:col-start-1">
           <ProductReviews reviews={reviews} breakdown={breakdown} />
         </div>
       </div>
 
-      <section aria-labelledby="related-heading" className="mt-12 space-y-6 2xl:mt-20 2xl:space-y-9">
-        <h2 id="related-heading" className="text-2xl font-semibold text-ink 2xl:text-[28px]">
+      <section aria-labelledby="related-heading" className="mt-12 space-y-6">
+        <h2 id="related-heading" className="text-2xl font-semibold text-ink">
           You May Also Like
         </h2>
         <ProductGrid products={related} />

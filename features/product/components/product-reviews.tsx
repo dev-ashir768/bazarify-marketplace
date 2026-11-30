@@ -1,3 +1,4 @@
+import { ReadMore } from "@/components/shared/read-more";
 import { formatDate } from "@/lib/format";
 import type { RatingBreakdown, Review } from "@/types/catalog";
 
@@ -72,9 +73,7 @@ export function ProductReviews({ reviews, breakdown }: ProductReviewsProps) {
               </div>
               <RatingStars value={review.rating} className="text-base" />
             </div>
-            <p className="mt-4 text-base text-ink-muted">
-              {review.body}
-            </p>
+            <ReadMore text={review.body} lines={3} fadeFrom="from-surface" className="mt-4 text-base text-ink-muted" />
           </li>
         ))}
       </ul>

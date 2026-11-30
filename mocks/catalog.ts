@@ -89,7 +89,16 @@ const seeds: Seed[] = [
 ];
 
 
-const galleryFiles: Partial<Record<string, string[]>> = {};
+const galleryFiles: Partial<Record<string, string[]>> = {
+  // From Figma: hero shot + four detail views.
+  "matilda-pinafore-set": [
+    "matilda-main.jpg",
+    "matilda-thumb-1.jpg",
+    "matilda-thumb-2.jpg",
+    "matilda-thumb-3.jpg",
+    "matilda-thumb-4.jpg",
+  ],
+};
 
 function galleryFor(slug: string, name: string): Product["images"] {
   const files = galleryFiles[slug];
