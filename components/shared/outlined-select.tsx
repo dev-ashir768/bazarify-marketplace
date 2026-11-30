@@ -44,7 +44,7 @@ export function OutlinedSelect({
   const inputId = `${name}-search`;
 
   return (
-    <FieldShell label={label} name={inputId} error={error} className={className}>
+    <FieldShell label={label} name={inputId} error={error} filled={selected !== null} className={className}>
       <Select<Option, false>
         unstyled
         isClearable
@@ -64,7 +64,8 @@ export function OutlinedSelect({
         classNames={{
           control: () => "min-h-12! cursor-pointer bg-transparent pr-3 pl-4 text-sm text-ink xl:min-h-[58px]! xl:text-base",
           valueContainer: () => "gap-1",
-          placeholder: () => "text-ink-muted/60",
+          // Hidden until focus, so it never overlaps the label sitting inside the empty field.
+          placeholder: () => "text-transparent group-focus-within:text-ink-muted/60",
           singleValue: () => "text-ink",
           input: () => "text-ink",
           indicatorsContainer: () => "gap-1",

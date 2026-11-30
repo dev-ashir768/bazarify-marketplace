@@ -12,7 +12,7 @@ const stars = [5, 4, 3, 2, 1] as const;
 
 const card = "rounded-2xl bg-surface 2xl:rounded-[20px]";
 const greyButton =
-  "h-11 rounded-xl bg-surface text-sm text-ink transition-colors hover:bg-brand/5 2xl:h-[66px] 2xl:rounded-[14px] 2xl:text-lg";
+  "h-11 rounded-xl bg-surface text-sm text-ink transition-colors hover:bg-brand/5 2xl:h-16.5 2xl:rounded-[14px] 2xl:text-lg";
 
 export function ProductReviews({ reviews, breakdown }: ProductReviewsProps) {
   const remaining = Math.max(0, breakdown.total - reviews.length);

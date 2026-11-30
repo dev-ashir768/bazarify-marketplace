@@ -67,7 +67,7 @@ export function AddToCartForm({ product }: AddToCartFormProps) {
           type="button"
           onClick={addToCart}
           disabled={!product.inStock}
-          className="h-12 flex-1 gap-2.5 rounded-xl text-sm sm:max-w-[457px] 2xl:h-[66px] 2xl:rounded-[14px] 2xl:text-lg"
+          className="h-12 flex-1 gap-2.5 rounded-xl text-sm sm:max-w-[457px] 2xl:h-16.5 2xl:rounded-[14px] 2xl:text-lg"
         >
           <ShoppingCartIcon className="size-5" />
           Add to Cart

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return (
-    <span className="absolute -top-1 left-4 grid min-w-5 place-items-center rounded-full bg-brand-accent px-1 text-[11px] leading-5 font-semibold text-white">
+    <span className="absolute -top-2 -right-2.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-brand-accent px-1 text-[10px] leading-none font-semibold text-white ring-2 ring-white">
       {count > 99 ? "99+" : count}
     </span>
   );
@@ -55,7 +55,7 @@ function HeaderLinks({ pathname }: { pathname: string | null }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full px-3 text-sm text-ink transition-colors hover:bg-surface lg:h-16.25 lg:px-7 lg:text-lg",
+              "relative flex h-11 items-center gap-4 whitespace-nowrap rounded-full px-3 text-sm text-ink transition-colors hover:bg-surface lg:h-16.25 lg:px-7 lg:text-lg",
               active && "bg-surface text-brand",
             )}
           >
