@@ -43,7 +43,7 @@ export function WishlistView({ products }: { products: ProductWithStore[] }) {
           </p>
         </div>
         {available.length > 0 && (
-          <Button onClick={addAllToCart} className="h-11 gap-2 rounded-xl px-5 text-sm xl:h-13 xl:px-6 xl:text-base">
+          <Button onClick={addAllToCart} className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base min-w-60 font-medium text-white">
             <ShoppingCartIcon className="size-5" />
             Add all available to cart
           </Button>

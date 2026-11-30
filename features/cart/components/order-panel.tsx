@@ -83,7 +83,7 @@ export function OrderPanel({ items, totals, submitting }: OrderPanelProps) {
           <div className="space-y-2 border-t pt-4 text-xs text-ink-muted xl:text-sm">
             <p className="font-semibold text-brand">Sold by {storeName}</p>
             <p className="flex items-center gap-2">
-              <PackageIcon className="size-4" /> Delivered by: <strong className="text-ink">PostEx</strong>
+              <PackageIcon className="size-4" /> Delivered by: <Image src="/images/courier/postex.svg" alt="PostEx" width={60} height={40} />
             </p>
             <p className="flex items-center gap-2">
               <TruckIcon className="size-4" /> Expected Delivery: <strong className="text-ink">2–4 working days</strong>
@@ -112,7 +112,7 @@ export function OrderPanel({ items, totals, submitting }: OrderPanelProps) {
         </label>
       </fieldset>
 
-      <Button type="submit" disabled={submitting} className="h-12 w-full rounded-xl text-base xl:h-[52px]">
+      <Button type="submit" disabled={submitting} className="inline-flex h-14.5 items-center justify-center md:rounded-lg rounded-md bg-brand px-6 text-base w-full font-medium text-white">
         {submitting ? "Placing order…" : "Proceed to Checkout"}
       </Button>
     </aside>
