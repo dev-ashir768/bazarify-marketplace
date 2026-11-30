@@ -19,7 +19,7 @@ export function ProductGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-11">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-11">
       {products.map((product, index) => (
         <ProductCard key={product.id} product={product} priority={index < priorityCount} />
       ))}

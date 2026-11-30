@@ -49,7 +49,7 @@ export function OrderPanel({ items, totals, submitting }: OrderPanelProps) {
         <div key={storeName} className="space-y-4 rounded-2xl bg-white p-4 xl:p-5">
           <ul className="space-y-4">
             {lines.map((item) => (
-              <li key={item.key} className="flex gap-3">
+              <li key={item.key} className="flex sm:flex-row flex-col gap-3">
                 <Link href={routes.product(item.slug)} className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-surface">
                   <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
                 </Link>

@@ -21,7 +21,7 @@ type MarketplaceSectionProps = {
 };
 
 const pillClass =
-  "flex h-12.5 items-center gap-2 rounded-full bg-surface text-ink transition-colors hover:bg-surface/70 px-6 text-base";
+  "flex h-12.5 sm:w-auto w-full justify-center items-center gap-2 rounded-full bg-surface text-ink transition-colors hover:bg-surface/70 px-6 text-base";
 
 export function MarketplaceSection({ products, stores, categories, pageSize = 15 }: MarketplaceSectionProps) {
   const [mode, setMode] = useState<BrowseMode>("product");
@@ -65,7 +65,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
         </h2>
 
         <div className="flex flex-wrap items-center gap-2 xl:gap-3">
-          <div role="tablist" aria-label="Browse by" className="flex h-12.5 rounded-full bg-surface p-1">
+          <div role="tablist" aria-label="Browse by" className="flex h-12.5 sm:w-auto w-full rounded-full bg-surface p-1">
             {(["product", "store"] as const).map((value) => (
               <button
                 key={value}
@@ -77,7 +77,7 @@ export function MarketplaceSection({ products, stores, categories, pageSize = 15
                   setVisible(pageSize);
                 }}
                 className={cn(
-                  "rounded-full text-ink transition-colors h-10 px-5 text-base",
+                  "rounded-full text-ink transition-colors h-10 sm:w-auto w-full px-5 text-base",
                   mode === value && "bg-white text-brand",
                 )}
               >
