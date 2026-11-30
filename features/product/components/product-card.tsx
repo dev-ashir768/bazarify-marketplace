@@ -49,7 +49,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           </Link>
         </h3>
 
-        <div className="flex items-center justify-between gap-2 text-base text-ink-muted">
+        <div className="flex items-center md:justify-between gap-2 text-base text-ink-muted">
           <span className="flex items-center gap-1.5 xl:gap-2">
             <RatingStars value={product.rating.average} className="text-base" />
             <span className="font-bold text-ink">{product.rating.average}</span>

@@ -58,7 +58,7 @@ function HeaderLinks({ pathname }: { pathname: string | null }) {
               <Icon className="size-5" strokeWidth={1.75} />
               <CountBadge count={count} />
             </span>
-            <span className="hidden sm:inline">{label}</span>
+            <span className="hidden lg:inline">{label}</span>
           </Link>
         );
       })}

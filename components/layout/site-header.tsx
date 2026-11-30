@@ -1,14 +1,23 @@
+import { getCategories } from "@/services/catalog.service";
+
 import { HeaderActions } from "./header-actions";
 import { Logo } from "./logo";
+import { MobileSearch } from "./mobile-search";
 import { SearchBar } from "./search-bar";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const categories = await getCategories();
+
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_4px_25px_rgba(0,0,0,0.05)]">
-      <div className="container flex flex-wrap items-center gap-x-4 gap-y-3 py-3 lg:h-20 lg:flex-nowrap lg:py-0">
+      <div className="container flex h-16 items-center gap-4 md:h-20">
         <Logo className="shrink-0" />
-        <SearchBar className="order-last basis-full lg:order-0 lg:mx-auto lg:max-w-170 lg:basis-auto" />
-        <div className="ml-auto lg:ml-0">
+        <SearchBar className="hidden min-w-0 md:mx-auto md:block md:max-w-170 md:flex-1" />
+        <div className="ml-auto flex items-center md:ml-0">
+          <MobileSearch
+            categories={categories.map(({ id, name }) => ({ id, name }))}
+            className="md:hidden"
+          />
           <HeaderActions />
         </div>
       </div>
