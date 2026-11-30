@@ -12,8 +12,8 @@ type ProductInfoProps = {
 function InfoBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-2 2xl:space-y-2.5">
-      <h2 className="text-base font-semibold text-ink 2xl:text-[22px]">{title}</h2>
-      <div className="text-sm leading-relaxed text-ink-muted 2xl:text-lg 2xl:leading-7.5">{children}</div>
+      <h2 className="text-xl font-semibold text-ink">{title}</h2>
+      <div className="text-base leading-relaxed text-ink-muted">{children}</div>
     </section>
   );
 }
