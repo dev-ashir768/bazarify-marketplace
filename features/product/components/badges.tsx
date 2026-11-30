@@ -9,7 +9,7 @@ export function DiscountBadge({ price, compareAtPrice, className }: PriceProps) 
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center rounded-full bg-sale-soft px-3 font-semibold text-sale 2xl:text-base text-sm",
+        "inline-flex h-7 items-center rounded-full bg-sale-soft px-3 font-semibold text-sale text-sm",
         className,
       )}
     >
@@ -24,7 +24,7 @@ export function SavingsPill({ price, compareAtPrice, className }: PriceProps) {
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center rounded-full bg-success-soft px-3 font-semibold text-success 2xl:text-base text-sm",
+        "inline-flex h-7 items-center rounded-full bg-success-soft px-3 font-semibold text-success text-sm",
         className,
       )}
     >
