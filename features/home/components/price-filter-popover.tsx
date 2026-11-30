@@ -66,7 +66,7 @@ export function PriceFilterPopover({ bounds, value, onApply, triggerClassName }:
           onValueChange={(next) => {
             if (Array.isArray(next)) setDraft([next[0], next[1]]);
           }}
-          className="px-1 py-2 [&_[data-slot=slider-range]]:bg-brand [&_[data-slot=slider-thumb]]:size-7 [&_[data-slot=slider-thumb]]:border-0 [&_[data-slot=slider-thumb]]:bg-brand [&_[data-slot=slider-thumb]]:ring-brand/20 [&_[data-slot=slider-track]]:h-0.5 [&_[data-slot=slider-track]]:bg-brand/25 cursor-grab"
+          className="px-1 py-2 **:data-[slot=slider-range]:bg-brand **:data-[slot=slider-thumb]:size-7 **:data-[slot=slider-thumb]:border- **:data-[slot=slider-thumb]:bg-brand **:data-[slot=slider-thumb]:ring-brand/20 **:data-[slot=slider-track]:h-0.5 **:data-[slot=slider-track]:bg-brand/25 cursor-grab"
         />
 
         <div className="flex items-center gap-3">
