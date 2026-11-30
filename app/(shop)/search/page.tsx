@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Search" };
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <div className="container py-6 xl:py-10">
+    <div className="container py-10">
       <Breadcrumbs items={[{ label: "Marketplace", href: routes.home }, { label: "Search" }]} />
       <Suspense fallback={<ResultsSkeleton />}>
         <SearchResults searchParams={searchParams} />
@@ -37,7 +37,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/search">, "searc
   const results = await searchProducts(query);
 
   return (
-    <section aria-labelledby="search-heading" className="mt-6 space-y-6 xl:mt-8 xl:space-y-8">
+    <section aria-labelledby="search-heading" className="mt-6 space-y-6">
       <header>
         <h1 id="search-heading" className="text-2xl font-semibold text-ink xl:text-[34px]">
           Results for “{query}”
