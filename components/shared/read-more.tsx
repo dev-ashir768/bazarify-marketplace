@@ -8,7 +8,6 @@ type ReadMoreProps = {
   text: string;
   lines?: number;
   className?: string;
-  /** Gradient stop that matches the surrounding background */
   fadeFrom?: string;
 };
 
@@ -26,7 +25,6 @@ export function ReadMore({ text, lines = 3, className, fadeFrom = "from-white" }
       const lineHeight = Number.parseFloat(styles.lineHeight);
       if (!Number.isFinite(lineHeight) || lineHeight <= 0) return;
 
-      // Measure full height without clamp so overflow detection stays accurate.
       const prev = {
         display: el.style.display,
         orient: el.style.webkitBoxOrient,
@@ -57,7 +55,7 @@ export function ReadMore({ text, lines = 3, className, fadeFrom = "from-white" }
       <div className="relative">
         <p
           ref={contentRef}
-          className={cn("break-words transition-all duration-300 ease-out", expanded && "animate-in fade-in-0")}
+          className={cn("wrap-break-word transition-all duration-300 ease-out", expanded && "animate-in fade-in-0")}
           style={
             expanded
               ? undefined

@@ -60,7 +60,7 @@ export function ProductGallery({ images: allImages }: ProductGalleryProps) {
     "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-[0_2px_10px_rgba(10,6,18,0.15)] backdrop-blur-sm transition-[transform,background-color,color] hover:scale-105 hover:bg-white hover:text-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none active:scale-95 2xl:size-11.5";
 
   return (
-    <div className={cn("relative flex flex-col-reverse gap-3", count > 1 && "sm:pl-[calc(19.5%+20px)] 2xl:pl-[155px]")}>
+    <div className={cn("relative flex flex-col-reverse gap-3", count > 1 && "sm:pl-[calc(19.5%+20px)] 2xl:pl-38.75")}>
     
       {count > 1 && (
         <ul

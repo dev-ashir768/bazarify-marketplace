@@ -86,7 +86,7 @@ export function OrderPanel({ items, totals, submitting }: OrderPanelProps) {
               <PackageIcon className="size-4" /> Delivered by: <Image src="/images/courier/postex.svg" alt="PostEx" width={60} height={40} />
             </p>
             <p className="flex items-center gap-2">
-              <TruckIcon className="size-4" /> Expected Delivery: <strong className="text-ink">2–4 working days</strong>
+              <TruckIcon className="size-4" /> Expected Delivery: <strong className="text-ink">2-4 working days</strong>
             </p>
           </div>
         </div>
