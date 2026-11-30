@@ -7,9 +7,8 @@ type BaseProps = {
   className?: string;
 };
 
-/** Shared height and text styles so inputs and selects line up exactly. */
 export const outlinedControlClass =
-  "h-12 w-full bg-transparent px-4 text-sm text-ink outline-none placeholder:text-transparent focus:placeholder:text-ink-muted/60 xl:h-[58px] xl:text-base";
+  "h-12.5 w-full bg-transparent px-4 text-sm text-ink outline-none placeholder:text-transparent focus:placeholder:text-ink-muted/60";
 
 const floatedLabel = cn(
   "group-focus-within:top-2 group-focus-within:left-[18px] group-focus-within:text-xs",
@@ -37,7 +36,7 @@ export function FieldShell({ label, name, error, filled, className, children }: 
         <fieldset
           aria-hidden
           className={cn(
-            "pointer-events-none absolute inset-x-0 top-0 bottom-0 m-0 rounded-xl border border-ink/25 px-3 transition-colors",
+            "pointer-events-none absolute inset-x-0 top-0 bottom-0 m-0 rounded-md border border-ink/25 px-3 transition-colors",
             "group-focus-within:border-brand group-has-aria-invalid:border-sale",
           )}
         >

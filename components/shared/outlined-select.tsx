@@ -62,9 +62,8 @@ export function OutlinedSelect({
         aria-invalid={error ? true : undefined}
         aria-errormessage={error ? `${inputId}-error` : undefined}
         classNames={{
-          control: () => "min-h-12! cursor-pointer bg-transparent pr-3 pl-4 text-sm text-ink xl:min-h-[58px]! xl:text-base",
+          control: () => "min-h-12.5! cursor-pointer bg-transparent pr-3 pl-4 text-sm text-ink",
           valueContainer: () => "gap-1",
-          // Hidden until focus, so it never overlaps the label sitting inside the empty field.
           placeholder: () => "text-transparent group-focus-within:text-ink-muted/60",
           singleValue: () => "text-ink",
           input: () => "text-ink",
@@ -73,11 +72,11 @@ export function OutlinedSelect({
           indicatorSeparator: () => "hidden",
           dropdownIndicator: ({ isFocused, selectProps }) =>
             cn("rounded-md p-1 text-ink transition-transform", isFocused && "text-brand", selectProps.menuIsOpen && "rotate-180"),
-          menu: () => "z-30 mt-2 overflow-hidden rounded-xl border border-input bg-white p-1 shadow-lg",
+          menu: () => "z-30 mt-2 overflow-hidden rounded-md border border-input bg-white p-1 shadow-lg",
           menuList: () => "max-h-64",
           option: ({ isFocused, isSelected }) =>
             cn(
-              "cursor-pointer rounded-lg px-3 py-2.5 text-sm text-ink",
+              "cursor-pointer rounded-md px-3 py-2.5 text-sm text-ink",
               isFocused && !isSelected && "bg-brand/5",
               isSelected && "bg-brand font-medium text-white",
             ),
